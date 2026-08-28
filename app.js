@@ -1,4 +1,4 @@
-const SECRET_PASSCODE = "ouranniversary"; 
+const SECRET_PASSCODE = "lucyodowd"; 
 
 const CROSSWORD_ASCII = [
   "...................S.....",
