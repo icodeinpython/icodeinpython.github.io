@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Crossword</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Simple Password Gate -->
+  <div id="auth-overlay" class="overlay">
+    <div class="auth-box">
+      <h2>Enter Passcode</h2>
+      <input type="password" id="passcode-input" placeholder="Secret key..." />
+      <button id="auth-btn">Unlock Puzzle</button>
+      <p id="auth-error" class="error"></p>
+    </div>
+  </div>
+
+  <div class="container hidden" id="app-container">
+    <div class="grid-container">
+      <div id="crossword-grid" class="grid"></div>
+    </div>
+    
+    <div class="sidebar">
+      <h3>Hints</h3>
+      <ul id="hint-list"></ul>
+      
+      <div class="controls">
+        <button id="check-btn">Check Answers</button>
+        <button id="reveal-btn">Reveal Solution</button>
+      </div>
+      
+      <p id="status-label">Fill in the puzzle and click 'Check Answers'.</p>
+    </div>
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
