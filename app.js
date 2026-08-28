@@ -1,4 +1,4 @@
-const SECRET_PASSCODE = "ouranniversary"; // Change to your preferred key
+const SECRET_PASSCODE = "ouranniversary"; 
 
 const CROSSWORD_ASCII = [
   "...................S.....",
@@ -44,7 +44,6 @@ const rows = CROSSWORD_ASCII.length;
 const cols = CROSSWORD_ASCII[0].length;
 const gridData = Array.from({ length: rows }, () => Array(cols).fill(null));
 
-// Auth Handling
 document.getElementById("auth-btn").addEventListener("click", validatePasscode);
 document.getElementById("passcode-input").addEventListener("keydown", (e) => {
   if (e.key === "Enter") validatePasscode();
@@ -65,7 +64,7 @@ function initCrossword() {
   const gridEl = document.getElementById("crossword-grid");
   const hintListEl = document.getElementById("hint-list");
 
-  gridEl.style.gridTemplateColumns = `repeat(${cols}, 36px)`;
+  gridEl.style.gridTemplateColumns = `repeat(${cols}, var(--cell-size))`;
 
   HINTS.forEach(h => {
     const li = document.createElement("li");
@@ -140,6 +139,7 @@ function initCrossword() {
 function focusCell(r, c) {
   if (r >= 0 && r < rows && c >= 0 && c < cols && gridData[r][c]) {
     gridData[r][c].inputEl.focus();
+    gridData[r][c].inputEl.select();
   }
 }
 
@@ -175,12 +175,12 @@ function checkAnswers() {
       cell.cellEl.style.backgroundColor = "";
 
       if (!val) {
-        cell.cellEl.style.backgroundColor = "white";
+        cell.cellEl.style.backgroundColor = "var(--cell-bg-white)";
       } else if (val === cell.letter) {
-        cell.cellEl.style.backgroundColor = "var(--correct-bg)";
+        cell.cellEl.style.backgroundColor = "var(--correct-green)";
         correct++;
       } else {
-        cell.cellEl.style.backgroundColor = "var(--wrong-bg)";
+        cell.cellEl.style.backgroundColor = "var(--wrong-red)";
       }
     }
   }
@@ -189,7 +189,7 @@ function checkAnswers() {
     statusLabel.textContent = "🎉 Perfect! You solved the whole puzzle!";
     statusLabel.style.color = "#2e7d32";
   } else {
-    statusLabel.textContent = `Progress: ${correct} /${total} cells correct.`;
+    statusLabel.textContent = `Progress: ${correct} / ${total} cells correct.`;
     statusLabel.style.color = "#c62828";
   }
 }
@@ -201,7 +201,7 @@ function revealAnswers() {
       const cell = gridData[r][c];
       if (!cell) continue;
       cell.inputEl.value = cell.letter;
-      cell.cellEl.style.backgroundColor = "var(--correct-bg)";
+      cell.cellEl.style.backgroundColor = "var(--correct-green)";
     }
   }
   statusLabel.textContent = "Puzzle revealed!";
