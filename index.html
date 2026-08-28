@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Crossword</title>
+  <title>Custom Crossword</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Simple Password Gate -->
+  <!-- Passcode Overlay -->
   <div id="auth-overlay" class="overlay">
     <div class="auth-box">
       <h2>Enter Passcode</h2>
@@ -17,24 +17,38 @@
     </div>
   </div>
 
-  <div class="container hidden" id="app-container">
-    <div class="grid-container">
-      <div id="crossword-grid" class="grid"></div>
-    </div>
-    
-    <div class="sidebar">
-      <h3>Hints</h3>
-      <ul id="hint-list"></ul>
-      
-      <div class="controls">
-        <button id="check-btn">Check Answers</button>
-        <button id="reveal-btn">Reveal Solution</button>
+  <!-- Main Crossword App -->
+  <div class="app-wrapper hidden" id="app-container">
+    <header class="crossword-header">
+      <h1>Custom Crossword</h1>
+      <div class="header-divider"></div>
+    </header>
+
+    <main class="crossword-body">
+      <!-- Crossword Grid Frame -->
+      <div class="grid-frame">
+        <div id="crossword-grid" class="grid"></div>
       </div>
-      
-      <p id="status-label">Fill in the puzzle and click 'Check Answers'.</p>
-    </div>
+
+      <!-- Clues Panel -->
+      <aside class="clues-panel">
+        <div class="clues-container">
+          <div class="clues-column">
+            <h2>Clues</h2>
+            <ol id="hint-list" class="clue-list"></ol>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="check-btn" class="btn btn-primary">Check Answers</button>
+          <button id="reveal-btn" class="btn btn-secondary">Reveal Solution</button>
+        </div>
+
+        <p id="status-label" class="status-msg">Fill in the puzzle and click 'Check Answers'.</p>
+      </aside>
+    </main>
   </div>
-  
+
   <script src="app.js"></script>
 </body>
 </html>
